@@ -4,18 +4,20 @@
   "description": "API di BluFit: corsa, palestra, corpo e nutrizione",
   "private": true,
   "scripts": {
-    "dev": "node --watch src/index.ts",
+    "dev": "node --env-file-if-exists=.env --watch src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js",
+    "start": "node --env-file-if-exists=.env dist/index.js",
     "typecheck": "tsc --noEmit"
   },
   "type": "module",
   "dependencies": {
+    "@prisma/client": "^6.19.3",
     "express": "^5.3.0"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^24.19.2",
+    "prisma": "^6.19.3",
     "typescript": "^7.0.2"
   }
 }
