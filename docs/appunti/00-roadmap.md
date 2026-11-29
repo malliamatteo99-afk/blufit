@@ -32,14 +32,24 @@ Su iPhone: barra di 6 icone in basso + sottovoci come pillole in cima alla sezio
 
 > Progetto in `~/Developer/blufit` (fuori da iCloud: la Scrivania sincronizzata bloccava Node).
 
+## Regole per l'offline (decise al passo 0.5)
+L'app deve funzionare anche senza rete (es. palestra senza campo). Per tutte le registrazioni future:
+1. **ID generati dal telefono** (UUID con `crypto.randomUUID()`): un record esiste subito, anche offline.
+2. **Coda delle modifiche** ("outbox") in IndexedDB: ogni creazione/modifica/eliminazione viene messa in coda e inviata quando torna la rete.
+3. **Endpoint idempotenti**: `PUT /api/<risorsa>/:id` crea o aggiorna; ripetere lo stesso invio non duplica nulla.
+4. **Copia locale dei dati** in IndexedDB per vederli offline.
+5. **Conflitti**: vince l'ultima modifica (`updatedAt`); per ora c'è un solo utente.
+6. **Eliminazioni "morbide"** (`deletedAt`), così anche le cancellazioni si sincronizzano.
+Il motore di sincronizzazione si costruisce in Fase 1 con le corse (prima risorsa vera).
+
 ## Fasi
 
 ### Fase 0 — Fondamenta
 - 0.1 Repo, struttura cartelle, Postgres in Docker ✅
 - 0.2 Backend: Express + TypeScript + Prisma, endpoint /api/health ✅
 - 0.3 Frontend: Vite + React, tema blu, topbar con tendine (computer) + barra in basso e pillole (iPhone), routing ✅
-- 0.4 Login (utente singolo, account creati solo da script/inviti), sessioni con cookie  ← **siamo qui**
-- 0.5 PWA: manifest, icone, service worker, installazione su iPhone
+- 0.4 Login (utente singolo, account creati solo da script/inviti), sessioni con cookie (30 giorni, rinnovo automatico), profilo fisico al primo accesso ✅
+- 0.5 PWA: manifest, icone, service worker, installazione su iPhone  ← **siamo qui**
 - 0.6 CI su GitHub Actions
 - 0.7 Produzione: docker-compose.prod.yml, Caddy, Tailscale, backup giornalieri + offsite
 
