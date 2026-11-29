@@ -1,0 +1,128 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--blu-900);
+  color: #fff;
+  padding-top: env(safe-area-inset-top); /* spazio per la "tacca" dell'iPhone */
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: var(--altezza-topbar);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand span {
+  color: var(--ciano);
+}
+
+.nav {
+  flex: 1;
+}
+
+.sections {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.section {
+  position: relative;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--raggio-s);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--blu-100);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.trigger:hover {
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+}
+
+.active {
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+}
+
+.chevron {
+  opacity: 0.7;
+  transition: transform 0.15s;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 230px;
+  padding: 6px;
+  background: var(--superficie);
+  color: var(--testo);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra-menu);
+}
+
+.menuLink {
+  display: block;
+  padding: 10px 12px;
+  border-radius: var(--raggio-s);
+  font-weight: 500;
+}
+
+.menuLink:hover {
+  background: var(--blu-50);
+}
+
+.menuLinkActive {
+  background: var(--blu-100);
+  color: var(--blu-700);
+  font-weight: 700;
+}
+
+.user {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--blu-100);
+}
+
+.user:hover {
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+}
+
+/* ---- Telefono: la navigazione passa alla barra in basso ---- */
+@media (max-width: 899px) {
+  .nav {
+    display: none;
+  }
+
+  .user {
+    margin-left: auto;
+  }
+}

@@ -1,0 +1,36 @@
+.tabs {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin: -8px -16px 20px; /* le pillole arrivano fino al bordo dello schermo */
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.tab {
+  flex: none;
+  padding: 8px 14px;
+  border: 1px solid var(--bordo);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--testo-tenue);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.active {
+  background: var(--blu-600);
+  border-color: var(--blu-600);
+  color: #fff;
+}

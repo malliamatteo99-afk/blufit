@@ -8,7 +8,7 @@ Stesso stack di Conto Chiaro 2.0, codice scritto da zero.
 | Livello | Tecnologia | Perché |
 |---|---|---|
 | Frontend | React 19 + TypeScript + Vite, React Router, TanStack Query, Recharts, lucide-react | Lo conosci già; PWA installabile su Mac e iPhone |
-| Backend | Node + Express 5 + TypeScript, Prisma, Zod, argon2 | API tipizzata, validazione, login sicuro |
+| Backend | Node 24 (TypeScript nativo, `node --watch`) + Express 5, Prisma 6 (`prisma-client-js`), Zod, argon2 | API tipizzata, validazione, login sicuro; niente tsx (si bloccava sul Mac) |
 | Database | PostgreSQL 16 in Docker | Dati in casa tua, backup con pg_dump |
 | AI | Servizio Python (FastAPI + LangChain + ChromaDB) con Ollama sul Mac | Schede e piani di corsa generati in locale |
 | Ingresso | Caddy (prod) / proxy di Vite (dev) | Stessa origin, niente CORS |
@@ -27,15 +27,18 @@ Stesso stack di Conto Chiaro 2.0, codice scritto da zero.
 
 ## Topbar (menu a tendina, niente sidebar)
 
-Home · Corsa · Palestra · Corpo · Nutrizione · Coach AI (+ menu utente)
+Home (Dashboard, Calendario) · Corsa · Palestra · Corpo · Nutrizione · Coach AI (+ profilo)
+Su iPhone: barra di 6 icone in basso + sottovoci come pillole in cima alla sezione.
+
+> Progetto in `~/Developer/blufit` (fuori da iCloud: la Scrivania sincronizzata bloccava Node).
 
 ## Fasi
 
 ### Fase 0 — Fondamenta
-- 0.1 Repo, struttura cartelle, Postgres in Docker  ← **siamo qui**
-- 0.2 Backend: Express + TypeScript + Prisma, endpoint /api/health
-- 0.3 Frontend: Vite + React, tema blu, topbar con tendine, routing
-- 0.4 Login (utente singolo, account creati solo da script/inviti), sessioni con cookie
+- 0.1 Repo, struttura cartelle, Postgres in Docker ✅
+- 0.2 Backend: Express + TypeScript + Prisma, endpoint /api/health ✅
+- 0.3 Frontend: Vite + React, tema blu, topbar con tendine (computer) + barra in basso e pillole (iPhone), routing ✅
+- 0.4 Login (utente singolo, account creati solo da script/inviti), sessioni con cookie  ← **siamo qui**
 - 0.5 PWA: manifest, icone, service worker, installazione su iPhone
 - 0.6 CI su GitHub Actions
 - 0.7 Produzione: docker-compose.prod.yml, Caddy, Tailscale, backup giornalieri + offsite

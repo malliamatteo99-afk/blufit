@@ -1,0 +1,80 @@
+:root {
+  /* Palette blu */
+  --blu-950: #061226;
+  --blu-900: #0a1f3d;
+  --blu-800: #0f2f5c;
+  --blu-700: #154282;
+  --blu-600: #1b57ad;
+  --blu-500: #2470d6;
+  --blu-400: #4d8fe8;
+  --blu-200: #b9d3f6;
+  --blu-100: #dde9fb;
+  --blu-50: #f2f7fe;
+
+  /* Accento e stati */
+  --ciano: #22c3e6;
+  --ok: #1f9d6b;
+  --errore: #d64545;
+
+  /* Neutri */
+  --testo: #0d1b2e;
+  --testo-tenue: #5a6b82;
+  --bordo: #dbe3ee;
+  --sfondo: #f4f7fb;
+  --superficie: #ffffff;
+
+  /* Forme */
+  --raggio: 12px;
+  --raggio-s: 8px;
+  --ombra: 0 1px 2px rgb(10 31 61 / 0.06), 0 4px 16px rgb(10 31 61 / 0.06);
+  --ombra-menu: 0 12px 32px rgb(6 18 38 / 0.18);
+  --altezza-topbar: 60px;
+
+  font-family: "Manrope Variable", system-ui, -apple-system, sans-serif;
+  color: var(--testo);
+  background: var(--sfondo);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ciano);
+  outline-offset: 2px;
+}
