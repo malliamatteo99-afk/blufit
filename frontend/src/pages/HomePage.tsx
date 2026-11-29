@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { cls } from "../lib/cls.ts";
 import styles from "./HomePage.module.css";
+import { useAuth } from "../auth/useAuth.ts";
 
 type Health = { status: string; database: string };
 type Stato = "caricamento" | "ok" | "errore";
@@ -13,6 +14,8 @@ const TESTI: Record<Stato, string> = {
 
 export function HomePage() {
   const [stato, setStato] = useState<Stato>("caricamento");
+  const { state } = useAuth();
+  const name = state.status === "authenticated" ? state.user.displayName : "";
 
   useEffect(() => {
     // Il proxy di Vite inoltra /api/health al backend sulla porta 3100
@@ -24,7 +27,7 @@ export function HomePage() {
 
   return (
     <section>
-      <h1 className={styles.title}>Ciao Matteo</h1>
+      <h1 className={styles.title}>Ciao {name}</h1>
       <p className={styles.subtitle}>
         Benvenuto in BluFit. Qui arriverà il riepilogo della tua settimana.
       </p>

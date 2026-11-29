@@ -1,9 +1,13 @@
 import { createBrowserRouter } from "react-router";
+import { RequireAuth } from "./auth/RequireAuth.tsx";
 import { AppLayout } from "./layout/AppLayout.tsx";
 import { NAV_SECTIONS } from "./layout/navigation.ts";
 import { HomePage } from "./pages/HomePage.tsx";
+import { LoginPage } from "./pages/LoginPage.tsx";
 import { NotFoundPage } from "./pages/NotFoundPage.tsx";
 import { PlaceholderPage } from "./pages/PlaceholderPage.tsx";
+import { ProfilePage } from "./pages/ProfilePage.tsx";
+import { SettingsPage } from "./pages/SettingsPage.tsx";
 
 // Tutte le sottovoci diventano pagine segnaposto (tranne "/", che è la Home)
 const sectionRoutes = NAV_SECTIONS.flatMap((section) => section.items ?? [])
@@ -14,13 +18,31 @@ const sectionRoutes = NAV_SECTIONS.flatMap((section) => section.items ?? [])
   }));
 
 export const router = createBrowserRouter([
+  // Pubblica
+  { path: "/login", element: <LoginPage /> },
+
+  // Serve il login, ma non ancora il profilo
+  {
+    path: "/profilo",
+    element: (
+      <RequireAuth needProfile={false}>
+        <ProfilePage />
+      </RequireAuth>
+    ),
+  },
+
+  // L'app vera: servono login e profilo
   {
     path: "/",
-    element: <AppLayout />,
+    element: (
+      <RequireAuth>
+        <AppLayout />
+      </RequireAuth>
+    ),
     children: [
       { index: true, element: <HomePage /> },
       ...sectionRoutes,
-      { path: "impostazioni", element: <PlaceholderPage title="Impostazioni" /> },
+      { path: "impostazioni", element: <SettingsPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

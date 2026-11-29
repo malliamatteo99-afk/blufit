@@ -1,0 +1,42 @@
+.title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.card {
+  margin-top: 16px;
+  padding: 20px;
+  background: var(--superficie);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+}
+
+.cardTitle {
+  margin-bottom: 12px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0 0 16px;
+}
+
+.list dt {
+  color: var(--testo-tenue);
+}
+
+.list dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.logout {
+  margin-top: 24px;
+  color: var(--errore);
+  font-weight: 700;
+}

@@ -1,3 +1,5 @@
+// Schema del database di BluFit
+
 generator client {
   provider = "prisma-client-js"
 }
@@ -5,4 +7,52 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------- Account
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  displayName  String
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  profile      Profile?
+  sessions     Session[]
+}
+
+// Una riga per ogni dispositivo collegato.
+// L'id è l'hash SHA-256 del token nel cookie: anche chi leggesse il database
+// non potrebbe usarlo per entrare.
+model Session {
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  userAgent String?
+  ip        String?
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// ---------------------------------------------------------------- Profilo fisico
+
+enum Sex {
+  M
+  F
+}
+
+// Dati usati nei calcoli: zone cardio, calorie, tasso alcolemico
+model Profile {
+  userId    String   @id
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  birthDate DateTime @db.Date
+  sex       Sex
+  heightCm  Int
+  restingHr Int?
+  maxHr     Int?
+  updatedAt DateTime @updatedAt
 }

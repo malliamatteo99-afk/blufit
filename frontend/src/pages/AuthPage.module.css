@@ -1,0 +1,48 @@
+.page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: radial-gradient(circle at 20% 0%, var(--blu-700), var(--blu-950) 70%);
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 24px;
+  background: var(--superficie);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.3);
+}
+
+.cardWide {
+  max-width: 520px;
+}
+
+.brand {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--blu-900);
+}
+
+.brand span {
+  color: var(--ciano);
+}
+
+.title {
+  margin-top: 16px;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin: 4px 0 24px;
+  color: var(--testo-tenue);
+  font-size: 0.95rem;
+}
+
+.loading {
+  color: var(--blu-100);
+  font-weight: 600;
+}
