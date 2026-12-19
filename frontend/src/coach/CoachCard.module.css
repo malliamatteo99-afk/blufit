@@ -1,0 +1,118 @@
+.card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  gap: 8px;
+  padding: 20px 20px 0;
+  background: linear-gradient(160deg, var(--blu-50), var(--blu-100));
+  border: 1px solid var(--bordo);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.avatar {
+  display: block;
+  line-height: 0;
+}
+
+/* Il fumetto */
+.bubble {
+  position: relative;
+  align-self: center;
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  background: var(--superficie);
+  border-radius: 16px;
+  box-shadow: var(--ombra);
+}
+
+.bubble::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 32px;
+  border: 10px solid transparent;
+  border-left: 0;
+  border-right-color: var(--superficie);
+}
+
+.hello {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.line {
+  margin: 6px 0 0;
+  color: var(--testo-tenue);
+}
+
+.label {
+  margin: 14px 0 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--blu-700);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 8px 12px;
+  border: 1px solid var(--blu-200);
+  border-radius: 999px;
+  background: var(--blu-50);
+  color: var(--blu-700);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.chip:hover {
+  background: var(--blu-100);
+}
+
+.chat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 16px;
+  border-radius: var(--raggio-s);
+  background: var(--blu-600);
+  color: #fff;
+  font-weight: 700;
+}
+
+.chat:hover {
+  background: var(--blu-700);
+}
+
+/* Telefono: avatar sopra, fumetto sotto */
+@media (max-width: 640px) {
+  .card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 16px 16px 0;
+  }
+
+  .avatar {
+    order: 2;
+  }
+
+  .bubble {
+    margin-bottom: 0;
+  }
+
+  .bubble::before {
+    left: 50%;
+    top: auto;
+    bottom: -9px;
+    transform: translateX(-50%);
+    border: 10px solid transparent;
+    border-bottom: 0;
+    border-top-color: var(--superficie);
+  }
+}

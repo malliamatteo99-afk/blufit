@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
+import { useAuth } from "../auth/useAuth.ts";
+import { CoachCard } from "../coach/CoachCard.tsx";
 import { cls } from "../lib/cls.ts";
 import styles from "./HomePage.module.css";
-import { useAuth } from "../auth/useAuth.ts";
 
 type Health = { status: string; database: string };
 type Stato = "caricamento" | "ok" | "errore";
@@ -18,7 +19,6 @@ export function HomePage() {
   const name = state.status === "authenticated" ? state.user.displayName : "";
 
   useEffect(() => {
-    // Il proxy di Vite inoltra /api/health al backend sulla porta 3100
     fetch("/api/health")
       .then((res) => res.json() as Promise<Health>)
       .then((dati) => setStato(dati.database === "ok" ? "ok" : "errore"))
@@ -27,12 +27,9 @@ export function HomePage() {
 
   return (
     <section>
-      <h1 className={styles.title}>Ciao {name}</h1>
-      <p className={styles.subtitle}>
-        Benvenuto in BluFit. Qui arriverà il riepilogo della tua settimana.
-      </p>
+      <CoachCard userName={name} />
 
-      <div className={styles.card}>
+      <div className={styles.status}>
         <span className={cls(styles.dot, styles[stato])} aria-hidden="true" />
         <span>{TESTI[stato]}</span>
       </div>

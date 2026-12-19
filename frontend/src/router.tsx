@@ -8,13 +8,20 @@ import { NotFoundPage } from "./pages/NotFoundPage.tsx";
 import { PlaceholderPage } from "./pages/PlaceholderPage.tsx";
 import { ProfilePage } from "./pages/ProfilePage.tsx";
 import { SettingsPage } from "./pages/SettingsPage.tsx";
+import type { ReactNode } from "react";
+import { CoachEditorPage } from "./pages/CoachEditorPage.tsx";
 
 // Tutte le sottovoci diventano pagine segnaposto (tranne "/", che è la Home)
+// Voci di menu che hanno già una pagina vera; le altre restano segnaposto
+const PAGES: Record<string, ReactNode> = {
+  "/coach/avatar": <CoachEditorPage />,
+};
+
 const sectionRoutes = NAV_SECTIONS.flatMap((section) => section.items ?? [])
   .filter((item) => item.to !== "/")
   .map((item) => ({
     path: item.to,
-    element: <PlaceholderPage title={item.label} />,
+    element: PAGES[item.to] ?? <PlaceholderPage title={item.label} />,
   }));
 
 export const router = createBrowserRouter([

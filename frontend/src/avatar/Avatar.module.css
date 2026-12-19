@@ -1,0 +1,29 @@
+/* Saluto con la mano e battito di ciglia */
+.animated .wave {
+  transform-origin: 132px 114px; /* la spalla destra */
+  animation: wave 2.6s ease-in-out infinite;
+}
+
+.animated .eyes {
+  transform-origin: 100px 70px;
+  animation: blink 4.5s infinite;
+}
+
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(-14deg); }
+  30% { transform: rotate(10deg); }
+  45% { transform: rotate(-8deg); }
+}
+
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated .wave,
+  .animated .eyes {
+    animation: none;
+  }
+}

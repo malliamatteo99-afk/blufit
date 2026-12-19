@@ -75,6 +75,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { label: "Chat con il coach", to: "/coach" },
       { label: "Genera scheda palestra", to: "/coach/scheda" },
       { label: "Genera piano di corsa", to: "/coach/piano-corsa" },
+      { label: "Personalizza il coach", to: "/coach/avatar" },
     ],
   },
 ];

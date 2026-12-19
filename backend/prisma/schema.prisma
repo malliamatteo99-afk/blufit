@@ -20,6 +20,7 @@ model User {
   updatedAt    DateTime  @updatedAt
   profile      Profile?
   sessions     Session[]
+  coach     CoachSettings?
 }
 
 // Una riga per ogni dispositivo collegato.
@@ -54,5 +55,17 @@ model Profile {
   heightCm  Int
   restingHr Int?
   maxHr     Int?
+  updatedAt DateTime @updatedAt
+}
+
+// ---------------------------------------------------------------- Coach
+
+// Nome e aspetto del coach (l'avatar è un JSON: si possono aggiungere
+// nuove opzioni senza cambiare il database)
+model CoachSettings {
+  userId    String   @id
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String   @default("Blu")
+  avatar    Json
   updatedAt DateTime @updatedAt
 }
