@@ -1,0 +1,44 @@
+#!/bin/sh
+# Deploy di BluFit in produzione: backup → ricostruzione → riavvio → controllo.
+# Lo lancia il runner GitHub sul Mac dopo una CI verde su main.
+set -eu
+cd "$(dirname "$0")/.."
+
+export BLUFIT_DATA="${BLUFIT_DATA:-$HOME/BluFit-dati}"
+PROD="./ops/prod.sh"
+COMMIT="$(git rev-parse --short HEAD)"
+PREDEPLOY="$BLUFIT_DATA/backups/predeploy"
+
+echo "== Deploy del commit $COMMIT"
+
+echo "== 1. Backup di sicurezza prima del deploy"
+mkdir -p "$PREDEPLOY"
+if $PROD ps --status running --services | grep -qx db; then
+  FILE="$PREDEPLOY/blufit-$(date -u +%Y-%m-%dT%H%MZ)-$COMMIT.dump"
+  $PROD exec -T db sh -c 'pg_dump -Fc -U "$POSTGRES_USER" "$POSTGRES_DB"' > "$FILE"
+  echo "   creato $FILE"
+else
+  echo "   database non acceso: nessun backup (primo avvio?)"
+fi
+# Tengo solo gli ultimi 10 backup di pre-deploy
+ls -1t "$PREDEPLOY"/*.dump 2>/dev/null | tail -n +11 | while read -r OLD; do rm -f "$OLD"; done
+
+echo "== 2. Ricostruzione e riavvio"
+$PROD up -d --build --remove-orphans
+
+echo "== 3. Controllo salute"
+i=0
+while [ "$i" -lt 30 ]; do
+  if curl -fsS http://127.0.0.1:8090/api/health > /dev/null 2>&1; then
+    echo "   BluFit è online ✔"
+    docker image prune -f > /dev/null # elimino le immagini vecchie rimaste senza nome
+    exit 0
+  fi
+  i=$((i + 1))
+  sleep 5
+done
+
+echo "   ✘ Il backend non risponde dopo il deploy" >&2
+$PROD ps -a
+$PROD logs --tail 80 backend migrate
+exit 1

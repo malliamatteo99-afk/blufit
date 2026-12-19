@@ -83,8 +83,7 @@ services:
       BACKUP_KEEP_DAYS: 30
       TZ: Europe/Rome
     volumes:
-      - ./backups/daily:/backups
-      - ./ops/backup/backup.sh:/backup.sh:ro
+      - ${BLUFIT_DATA:?usa ./ops/prod.sh}/backups/daily:/backups
     entrypoint: ["/bin/sh", "/backup.sh"]
     depends_on:
       db:
@@ -105,7 +104,7 @@ services:
       OFFSITE_KEEP_DAYS: 90
       TZ: Europe/Rome
     volumes:
-      - ./backups/offsite:/offsite
+      - ${BLUFIT_DATA:?usa ./ops/prod.sh}/backups/offsite:/offsite
     depends_on:
       db:
         condition: service_healthy

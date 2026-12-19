@@ -13,7 +13,7 @@ on:
 # Due push di fila → il controllo del primo (ormai vecchio) si annulla
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   # ------------------------------------------------------------ backend
@@ -88,3 +88,18 @@ jobs:
 
       - name: Build (controllo dei tipi + Vite)
         run: npm run build
+
+  # ------------------------------------------------------------ deploy
+  deploy:
+    name: Deploy in produzione (iMac)
+    needs: [backend, frontend] # parte solo se ENTRAMBI i controlli sono verdi
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, macOS, blufit-prod]
+    concurrency:
+      group: deploy-produzione # mai due deploy contemporanei
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Backup, ricostruzione e riavvio
+        run: ./ops/deploy.sh
