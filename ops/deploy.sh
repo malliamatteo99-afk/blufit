@@ -4,20 +4,25 @@
 set -eu
 cd "$(dirname "$0")/.."
 
-# Docker SENZA Portachiavi: il runner gira in background e macOS non gli
-# permette di aprirlo. Le nostre immagini sono pubbliche: le credenziali non servono.
-export DOCKER_CONFIG="${DOCKER_CONFIG:-$HOME/.docker-runner}"
-export DOCKER_HOST="${DOCKER_HOST:-unix://$HOME/.docker/run/docker.sock}"
-if [ ! -f "$DOCKER_CONFIG/config.json" ]; then
-  mkdir -p "$DOCKER_CONFIG"
-  printf '%s\n' '{ "cliPluginsExtraDirs": ["/Applications/Docker.app/Contents/Resources/cli-plugins"] }' \
-    > "$DOCKER_CONFIG/config.json"
-fi
-
 export BLUFIT_DATA="${BLUFIT_DATA:-$HOME/BluFit-dati}"
 PROD="./ops/prod.sh"
 COMMIT="$(git rev-parse --short HEAD)"
 PREDEPLOY="$BLUFIT_DATA/backups/predeploy"
+
+# Docker SENZA Portachiavi: il runner gira in background e macOS non gli
+# permette di aprirlo. Le nostre immagini sono pubbliche: le credenziali non servono.
+#  1) configurazione Docker senza gestore di credenziali
+#  2) PATH "pulito" con solo il comando docker: se Docker trova
+#     docker-credential-osxkeychain nel PATH, lo usa da solo (e apre il Portachiavi)
+export DOCKER_CONFIG="${DOCKER_CONFIG:-$HOME/.docker-runner}"
+export DOCKER_HOST="${DOCKER_HOST:-unix://$HOME/.docker/run/docker.sock}"
+mkdir -p "$DOCKER_CONFIG/bin"
+if [ ! -f "$DOCKER_CONFIG/config.json" ]; then
+  printf '%s\n' '{ "cliPluginsExtraDirs": ["/Applications/Docker.app/Contents/Resources/cli-plugins"] }' \
+    > "$DOCKER_CONFIG/config.json"
+fi
+ln -sf "$(command -v docker)" "$DOCKER_CONFIG/bin/docker"
+export PATH="$DOCKER_CONFIG/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
 echo "== Deploy del commit $COMMIT"
 
