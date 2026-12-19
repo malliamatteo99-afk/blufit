@@ -4,6 +4,16 @@
 set -eu
 cd "$(dirname "$0")/.."
 
+# Docker SENZA Portachiavi: il runner gira in background e macOS non gli
+# permette di aprirlo. Le nostre immagini sono pubbliche: le credenziali non servono.
+export DOCKER_CONFIG="${DOCKER_CONFIG:-$HOME/.docker-runner}"
+export DOCKER_HOST="${DOCKER_HOST:-unix://$HOME/.docker/run/docker.sock}"
+if [ ! -f "$DOCKER_CONFIG/config.json" ]; then
+  mkdir -p "$DOCKER_CONFIG"
+  printf '%s\n' '{ "cliPluginsExtraDirs": ["/Applications/Docker.app/Contents/Resources/cli-plugins"] }' \
+    > "$DOCKER_CONFIG/config.json"
+fi
+
 export BLUFIT_DATA="${BLUFIT_DATA:-$HOME/BluFit-dati}"
 PROD="./ops/prod.sh"
 COMMIT="$(git rev-parse --short HEAD)"
@@ -35,7 +45,7 @@ while [ "$i" -lt 30 ]; do
     exit 0
   fi
   i=$((i + 1))
-  sleep 5
+  sleep 
 done
 
 echo "   ✘ Il backend non risponde dopo il deploy" >&2
