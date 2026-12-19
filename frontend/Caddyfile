@@ -1,0 +1,43 @@
+# Caddy: unico ingresso di BluFit in produzione
+
+{
+	servers {
+		# Davanti c'è Tailscale: ci fidiamo del suo X-Forwarded-For solo da reti private
+		trusted_proxies static private_ranges
+	}
+}
+
+:80 {
+	encode zstd gzip
+
+	# API → backend
+	handle /api/* {
+		reverse_proxy backend:3000
+	}
+
+	# I file in /assets hanno l'hash nel nome: si possono tenere in cache per sempre
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	# Tutto il resto (index.html, sw.js, manifest) va sempre ricontrollato,
+	# altrimenti gli aggiornamenti dell'app non arrivano
+	@notAssets not path /assets/*
+	header @notAssets Cache-Control "no-cache"
+
+	@manifest path /manifest.webmanifest
+	header @manifest Content-Type "application/manifest+json"
+
+	# Intestazioni di sicurezza
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+
+	# I file dell'app; un indirizzo sconosciuto (/corsa, /palestra…) riceve index.html
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

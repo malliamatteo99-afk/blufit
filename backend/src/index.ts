@@ -13,6 +13,12 @@ const PORT = Number(process.env.PORT ?? 3100);
 // Non dichiariamo che tecnologia usiamo
 app.disable("x-powered-by");
 
+// In produzione siamo dietro Caddy e Tailscale: l'IP vero del client arriva in X-Forwarded-For
+// (serve al limite dei tentativi di login, che altrimenti vedrebbe sempre lo stesso IP)
+if (process.env.NODE_ENV === "production") {
+  app.set("trust proxy", "loopback, linklocal, uniquelocal");
+}
+
 // Legge i JSON in arrivo (max 100 KB) e i cookie
 app.use(express.json({ limit: "100kb" }));
 app.use(cookieParser());

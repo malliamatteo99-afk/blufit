@@ -49,9 +49,10 @@ Il motore di sincronizzazione si costruisce in Fase 1 con le corse (prima risors
 - 0.2 Backend: Express + TypeScript + Prisma, endpoint /api/health ✅
 - 0.3 Frontend: Vite + React, tema blu, topbar con tendine (computer) + barra in basso e pillole (iPhone), routing ✅
 - 0.4 Login (utente singolo, account creati solo da script/inviti), sessioni con cookie (30 giorni, rinnovo automatico), profilo fisico al primo accesso ✅
-- 0.5 PWA: manifest, icone, service worker, installazione su iPhone  ← **siamo qui**
-- 0.6 CI su GitHub Actions
-- 0.7 Produzione: docker-compose.prod.yml, Caddy, Tailscale, backup giornalieri + offsite
+- 0.5 PWA: manifest, icone, service worker, installazione (iPhone dopo HTTPS, 0.7), apertura offline ✅
+- 0.6 CI su GitHub Actions ✅
+- 0.7a Produzione: docker-compose.prod.yml, Caddy, Tailscale (HTTPS porta 8443), backup giornalieri + offsite cifrato su Google Drive  ← **siamo qui**
+- 0.7b Deploy automatico: runner GitHub sul Mac, a CI verde su main → backup + ricostruzione + riavvio
 
 ### Fase 1 — Corsa (prima feature)
 - Modello dati: corsa (data, tipo, distanza, durata, dislivello, FC media/max, cadenza, RPE, scarpe, note) + split per km

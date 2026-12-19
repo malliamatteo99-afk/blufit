@@ -1,0 +1,112 @@
+# =====================================================================
+# BluFit — stack di PRODUZIONE (i tuoi dati veri)
+# Separato dallo sviluppo: altro progetto, altro database, altri backup.
+#
+# Uso:  ./ops/prod.sh up -d --build      (avvio / aggiornamento)
+#       ./ops/prod.sh ps                 (stato)
+# MAI "down -v": cancellerebbe i dati veri.
+# =====================================================================
+
+name: blufit-prod
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      TZ: Europe/Rome
+    # Nessuna porta pubblicata: il database lo vedono SOLO gli altri container
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Applica le migrazioni e poi termina; il backend parte solo se è andata bene
+  migrate:
+    build:
+      context: ./backend
+      target: build
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}?schema=public
+    command: ["npx", "prisma", "migrate", "deploy"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      # "db" = il servizio qui sopra, porta INTERNA 5432
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}?schema=public
+      TZ: Europe/Rome
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      # Nell'immagine slim non c'è curl: usiamo Node per chiamare /api/health
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8090:80" # solo dal Mac; da fuori ci pensa Tailscale (HTTPS)
+
+  backup:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+      BACKUP_INTERVAL_SECONDS: 86400
+      BACKUP_KEEP_DAYS: 30
+      TZ: Europe/Rome
+    volumes:
+      - ./backups/daily:/backups
+      - ./ops/backup/backup.sh:/backup.sh:ro
+    entrypoint: ["/bin/sh", "/backup.sh"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  offsite:
+    build: ./ops/offsite
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+      OFFSITE_PASSPHRASE: ${OFFSITE_PASSPHRASE}
+      OFFSITE_EVERY_DAYS: 7
+      OFFSITE_KEEP_DAYS: 90
+      TZ: Europe/Rome
+    volumes:
+      - ./backups/offsite:/offsite
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
