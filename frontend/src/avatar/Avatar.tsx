@@ -7,6 +7,7 @@ type Props = {
   size?: number; // altezza in pixel
   animated?: boolean;
   title?: string;
+  crop?: "full" | "head"; // "head" = solo la testa, in un quadrato
 };
 
 const INK = "#1b2a3d";
@@ -28,17 +29,26 @@ const CURLS: [number, number, number][] = [
   [64, 58, 9], [137, 58, 9], [94, 44, 10], [110, 44, 10],
 ];
 
-export function Avatar({ config: c, mood = "sorriso", size = 260, animated = true, title }: Props) {
+export function Avatar({
+  config: c,
+  mood = "sorriso",
+  size = 260,
+  animated = true,
+  title,
+  crop = "full",
+}: Props) {
   const skinDark = shade(c.skin, -0.12);
   const topDark = shade(c.top, -0.18);
   const hasSleeves = c.topStyle === "tshirt";
   const accDark = shade(c.accessoryColor, -0.2);
+  const headOnly = crop === "head";
 
   return (
     <svg
-      viewBox="0 0 200 260"
+      // Il viewBox è la "finestra" sul disegno: intero (200×260) oppure solo il quadrato della testa
+      viewBox={headOnly ? "54 20 92 92" : "0 0 200 260"}
       height={size}
-      width={(size * 200) / 260}
+      width={headOnly ? size : (size * 200) / 260}
       className={animated ? styles.animated : undefined}
       role="img"
       aria-label={title ?? "Avatar del coach"}
@@ -173,7 +183,13 @@ export function Avatar({ config: c, mood = "sorriso", size = 260, animated = tru
       )}
       {c.accessory === "cuffie" && (
         <>
-          <path d="M60 70 Q58 22 100 22 Q142 22 140 70" fill="none" stroke={c.accessoryColor} strokeWidth="6" strokeLinecap="round" />
+          <path
+            d="M60 70 Q58 22 100 22 Q142 22 140 70"
+            fill="none"
+            stroke={c.accessoryColor}
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
           <rect x="53" y="60" width="14" height="22" rx="6" fill={c.accessoryColor} />
           <rect x="133" y="60" width="14" height="22" rx="6" fill={c.accessoryColor} />
         </>

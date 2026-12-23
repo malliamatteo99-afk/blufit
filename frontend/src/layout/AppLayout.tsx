@@ -4,6 +4,7 @@ import { OfflineBanner } from "./OfflineBanner.tsx";
 import { BottomNav } from "./BottomNav.tsx";
 import { SectionTabs } from "./SectionTabs.tsx";
 import styles from "./AppLayout.module.css";
+import { CoachLauncher } from "./CoachLauncher.tsx";
 
 export function AppLayout() {
   return (
@@ -15,6 +16,7 @@ export function AppLayout() {
         <Outlet />
       </main>
       <BottomNav />
+      <CoachLauncher />
     </div>
   );
 }

@@ -1,0 +1,215 @@
+.chat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--superficie);
+  border: 1px solid var(--bordo);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.compact {
+  border: 0;
+  border-radius: 0;
+}
+
+/* Intestazione */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--blu-900);
+  color: #fff;
+}
+
+.head {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--blu-100);
+  overflow: hidden;
+}
+
+.who {
+  display: grid;
+  flex: 1;
+  line-height: 1.2;
+}
+
+.who span {
+  color: var(--blu-200);
+  font-size: 0.8rem;
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--raggio-s);
+  color: var(--blu-100);
+}
+
+.iconButton:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+}
+
+.iconButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Messaggi */
+.messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--sfondo);
+}
+
+.hint {
+  margin: auto;
+  color: var(--testo-tenue);
+}
+
+.empty {
+  display: grid;
+  gap: 8px;
+  margin: auto 0;
+  color: var(--testo-tenue);
+}
+
+.empty p {
+  margin: 0 0 4px;
+}
+
+.suggestion {
+  padding: 10px 12px;
+  border: 1px solid var(--blu-200);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  color: var(--blu-700);
+  font-weight: 600;
+  text-align: left;
+}
+
+.msg {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 16px;
+}
+
+.user {
+  align-self: flex-end;
+  background: var(--blu-600);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.coach {
+  align-self: flex-start;
+  background: var(--superficie);
+  border: 1px solid var(--bordo);
+  border-bottom-left-radius: 4px;
+}
+
+.text {
+  margin: 0;
+  white-space: pre-wrap; /* rispetta gli a capo del modello */
+  line-height: 1.45;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: var(--raggio-s);
+  background: var(--blu-50);
+  color: var(--blu-700);
+  font-weight: 700;
+}
+
+.action:hover {
+  background: var(--blu-100);
+}
+
+/* Tre puntini "sta scrivendo" */
+.typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blu-400);
+  animation: dot 1.2s infinite ease-in-out;
+}
+
+.typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes dot {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* Barra di scrittura */
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--bordo);
+  background: var(--superficie);
+}
+
+.input {
+  flex: 1;
+  min-height: 44px;
+  max-height: 120px;
+  padding: 11px 12px;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  font: inherit;
+  font-size: 1rem;
+  resize: none;
+}
+
+.input:focus {
+  outline: 2px solid var(--blu-400);
+  border-color: transparent;
+}
+
+.send {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--blu-600);
+  color: #fff;
+}
+
+.send:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

@@ -1,0 +1,12 @@
+/* La chat occupa tutta l'altezza disponibile */
+.page {
+  height: calc(100dvh - var(--altezza-topbar) - 96px);
+  min-height: 420px;
+}
+
+/* Telefono: c'è anche la barra in basso e ci sono le pillole */
+@media (max-width: 899px) {
+  .page {
+    height: calc(100dvh - var(--altezza-topbar) - 190px - env(safe-area-inset-bottom));
+  }
+}

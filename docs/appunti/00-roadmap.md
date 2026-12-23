@@ -57,11 +57,11 @@ Il motore di sincronizzazione si costruisce in Fase 1 con le corse (prima risors
 
 ### Fase A — Coach avatar (base ora, cresce con ogni sezione)
 - A.1 Avatar illustrato personalizzabile (pelle, capelli, barba, maglia, pantaloncini, scarpe, accessori) + nome del coach + Home con fumetto di benvenuto ✅
-- A.2 Chat con il coach (Ollama sul Mac, risposte in streaming) + guida all'app (ti porta alla pagina giusta)  ← **siamo qui**
+- A.2 Chat con il coach (Ollama sul Mac, risposte in streaming) + guida all'app (ti porta alla pagina giusta) ✅ (qwen3:8b, storico salvato, pulsante in ogni pagina)
 - A.3 Briefing del giorno con i dati veri (piano, ieri, consiglio) — cresce con Corsa/Palestra/Corpo
 - Azioni da chat aggiunte da ogni sezione: registra corsa/peso/alcol, crea schede e piani
 
-### Fase 1 — Corsa (prima feature)
+### Fase 1 — Corsa (prima feature)  ← **prossima**
 - Modello dati: corsa (data, tipo, distanza, durata, dislivello, FC media/max, cadenza, RPE, scarpe, note) + split per km
 - Inserimento manuale e import GPX/FIT (dall'Apple Watch tramite export)
 - Pagina corsa: mappa del percorso, grafici passo/FC/altimetria, split

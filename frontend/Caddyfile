@@ -12,7 +12,9 @@
 
 	# API → backend
 	handle /api/* {
-		reverse_proxy backend:3000
+		reverse_proxy backend:3000 {
+			flush_interval -1
+		}
 	}
 
 	# I file in /assets hanno l'hash nel nome: si possono tenere in cache per sempre

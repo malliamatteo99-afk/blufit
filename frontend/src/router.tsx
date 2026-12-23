@@ -10,11 +10,13 @@ import { ProfilePage } from "./pages/ProfilePage.tsx";
 import { SettingsPage } from "./pages/SettingsPage.tsx";
 import type { ReactNode } from "react";
 import { CoachEditorPage } from "./pages/CoachEditorPage.tsx";
+import { CoachChatPage } from "./pages/CoachChatPage.tsx";
 
 // Tutte le sottovoci diventano pagine segnaposto (tranne "/", che è la Home)
 // Voci di menu che hanno già una pagina vera; le altre restano segnaposto
 const PAGES: Record<string, ReactNode> = {
   "/coach/avatar": <CoachEditorPage />,
+  "/coach": <CoachChatPage />,
 };
 
 const sectionRoutes = NAV_SECTIONS.flatMap((section) => section.items ?? [])

@@ -1,0 +1,57 @@
+.fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--blu-100);
+  box-shadow: 0 8px 24px rgb(6 18 38 / 0.25);
+  overflow: hidden;
+  transition: transform 0.15s;
+}
+
+.fab:hover {
+  transform: scale(1.06);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgb(6 18 38 / 0.35);
+}
+
+/* Computer: pannello a destra */
+.panel {
+  position: absolute;
+  top: calc(var(--altezza-topbar) + 12px);
+  right: 16px;
+  bottom: 16px;
+  width: min(420px, calc(100vw - 32px));
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--ombra-menu);
+}
+
+/* Telefono: pulsante sopra la barra in basso, chat a tutto schermo */
+@media (max-width: 899px) {
+  .fab {
+    right: 16px;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    width: 56px;
+    height: 56px;
+  }
+
+  .panel {
+    inset: 0;
+    width: auto;
+    border-radius: 0;
+    padding-top: env(safe-area-inset-top);
+    background: var(--blu-900);
+  }
+}
