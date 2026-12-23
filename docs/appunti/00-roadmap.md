@@ -56,8 +56,8 @@ Il motore di sincronizzazione si costruisce in Fase 1 con le corse (prima risors
 - 0.7b Deploy automatico: runner GitHub sul Mac, a CI verde su main → backup + ricostruzione + riavvio ✅ (runner `imac-casa`, Docker senza Portachiavi)
 
 ### Fase A — Coach avatar (base ora, cresce con ogni sezione)
-- A.1 Avatar illustrato personalizzabile (pelle, capelli, barba, maglia, pantaloncini, scarpe, accessori) + nome del coach + Home con fumetto di benvenuto  ← **siamo qui**
-- A.2 Chat con il coach (Ollama sul Mac, risposte in streaming) + guida all'app (ti porta alla pagina giusta)
+- A.1 Avatar illustrato personalizzabile (pelle, capelli, barba, maglia, pantaloncini, scarpe, accessori) + nome del coach + Home con fumetto di benvenuto ✅
+- A.2 Chat con il coach (Ollama sul Mac, risposte in streaming) + guida all'app (ti porta alla pagina giusta)  ← **siamo qui**
 - A.3 Briefing del giorno con i dati veri (piano, ieri, consiglio) — cresce con Corsa/Palestra/Corpo
 - Azioni da chat aggiunte da ogni sezione: registra corsa/peso/alcol, crea schede e piani
 
