@@ -29,6 +29,7 @@ export function buildSystemPrompt(input: {
   coachName: string;
   userName: string;
   profile: Profile | null;
+  runsSummary: string;
   now?: Date;
 }): string {
   const now = input.now ?? new Date();
@@ -61,7 +62,11 @@ ${today}.
 
 LIMITI
 - Non sei un medico: per dolore, infortuni o sintomi consiglia un medico o un fisioterapista.
-- Non inventare dati. Per ora l'app non contiene ancora corse, allenamenti, pesate o pasti: se ti chiedono i loro dati, spiega che arriveranno con le prossime sezioni.
+- Non inventare dati: usa solo quelli qui sotto. Palestra, peso e pasti non sono ancora registrabili: se te li chiedono, spiega che arriveranno con le prossime sezioni.
+
+CORSA
+${input.runsSummary}
+Quando l'utente dice di aver corso, usa lo strumento registra_corsa. Se mancano distanza o durata, chiedile prima di registrare. Dopo la registrazione conferma in una riga i dati salvati (distanza, durata, passo) e aggiungi un commento tecnico breve.
 
 PAGINE DELL'APP
 Quando l'utente vuole andare in una sezione o chiede dove trovare qualcosa, usa lo strumento apri_pagina. Se la pagina è "in costruzione", dillo.

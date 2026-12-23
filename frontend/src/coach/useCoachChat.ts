@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ApiError } from "../lib/api.ts";
+import { syncNow } from "../runs/runStore.ts";
 import { clearHistory, fetchHistory, streamChat } from "./chatApi.ts";
 import type { ChatMessage } from "./chatApi.ts";
 
@@ -53,6 +54,7 @@ export function useCoachChat() {
       setError(err instanceof ApiError ? err.message : "Server non raggiungibile");
     } finally {
       setStreaming(false);
+      void syncNow(); // il coach può aver appena registrato una corsa
       // Se non è arrivato niente, tolgo la risposta vuota
       setMessages((prev) => prev.filter((m) => !(m.id === replyId && m.content === "")));
     }

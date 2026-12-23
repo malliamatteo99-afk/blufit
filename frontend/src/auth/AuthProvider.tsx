@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { ApiError, api } from "../lib/api.ts";
+import { clearLocalData } from "../lib/localDb.ts";
 import { AuthContext } from "./authContext.ts";
 import type { AuthState, Me, Profile } from "./types.ts";
 
@@ -39,6 +40,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // 401 = sessione non valida → serve il login
         if (err instanceof ApiError && err.status === 401) {
           writeCachedMe(null);
+          void clearLocalData();
           setState({ status: "anonymous" });
           return;
         }
@@ -57,6 +59,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = useCallback(async () => {
     await api<null>("/auth/logout", { method: "POST" }).catch(() => null);
     writeCachedMe(null);
+    await clearLocalData().catch(() => null);
     setState({ status: "anonymous" });
   }, []);
 

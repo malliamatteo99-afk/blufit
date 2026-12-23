@@ -61,7 +61,11 @@ Il motore di sincronizzazione si costruisce in Fase 1 con le corse (prima risors
 - A.3 Briefing del giorno con i dati veri (piano, ieri, consiglio) — cresce con Corsa/Palestra/Corpo
 - Azioni da chat aggiunte da ogni sezione: registra corsa/peso/alcol, crea schede e piani
 
-### Fase 1 — Corsa (prima feature)  ← **prossima**
+### Fase 1 — Corsa (prima feature)
+- 1.1 Inserimento manuale completo + elenco con totali + dettaglio (zona FC) + sincronizzazione offline (IndexedDB, coda, PUT idempotente) + "registra_corsa" dal coach  ← **siamo qui**
+- 1.2 Import file GPX/TCX/FIT (Apple Watch via export, Strava) con mappa, split per km, grafici
+- 1.3 Statistiche e record personali
+- 1.4 Scarpe (km per paio, usura)
 - Modello dati: corsa (data, tipo, distanza, durata, dislivello, FC media/max, cadenza, RPE, scarpe, note) + split per km
 - Inserimento manuale e import GPX/FIT (dall'Apple Watch tramite export)
 - Pagina corsa: mappa del percorso, grafici passo/FC/altimetria, split

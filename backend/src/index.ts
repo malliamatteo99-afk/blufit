@@ -6,6 +6,7 @@ import { requireAuth } from "./auth/middleware.ts";
 import { authRouter } from "./routes/auth.ts";
 import { profileRouter } from "./routes/profile.ts";
 import { coachRouter } from "./routes/coach.ts";
+import { runsRouter } from "./routes/runs.ts";
 
 const app = express();
 // Porta del server: da variabile d'ambiente, altrimenti 3100
@@ -40,6 +41,7 @@ app.use("/api/auth", authRouter);
 // ---- Endpoint protetti (serve il login)
 app.use("/api/profile", requireAuth, profileRouter);
 app.use("/api/coach", requireAuth, coachRouter);
+app.use("/api/runs", requireAuth, runsRouter);
 
 // ---- Indirizzo /api inesistente
 app.use("/api", (_req, res) => {

@@ -3,10 +3,12 @@ import { z } from "zod";
 import type { ChatMessage } from "@prisma/client";
 import { db } from "../db.ts";
 import { currentUser } from "../auth/middleware.ts";
-import { APP_PAGES } from "../coach/appMap.ts";
 import { chatStream } from "../coach/ollama.ts";
-import type { OllamaMessage, OllamaTool, OllamaToolCall } from "../coach/ollama.ts";
+import type { OllamaMessage, OllamaToolCall } from "../coach/ollama.ts";
 import { buildSystemPrompt } from "../coach/prompt.ts";
+import { TOOLS, runTool } from "../coach/tools.ts";
+import type { ChatAction } from "../coach/tools.ts";
+import { recentRunsSummary } from "../runs/summary.ts";
 
 export const coachRouter = Router();
 
@@ -57,44 +59,8 @@ coachRouter.put("/settings", async (req, res) => {
 
 // ---------------------------------------------------------------- Chat
 
-type ChatAction = { type: "navigate"; to: string; label: string };
-
 const HISTORY_IN_PROMPT = 20; // messaggi passati che il modello "ricorda"
 const HISTORY_IN_PAGE = 100; // messaggi mostrati nella pagina
-
-const NAVIGATE_TOOL: OllamaTool = {
-  type: "function",
-  function: {
-    name: "apri_pagina",
-    description:
-      "Apre una pagina dell'app BluFit. Usalo quando l'utente vuole andare in una sezione o chiede dove trovare qualcosa.",
-    parameters: {
-      type: "object",
-      properties: {
-        pagina: {
-          type: "string",
-          enum: APP_PAGES.map((page) => page.to),
-          description: "Percorso della pagina da aprire",
-        },
-      },
-      required: ["pagina"],
-    },
-  },
-};
-
-// Esegue uno strumento richiesto dal modello; "output" torna al modello, "action" al frontend
-function runTool(call: OllamaToolCall): { output: unknown; action?: ChatAction } {
-  if (call.function.name === "apri_pagina") {
-    const to = String(call.function.arguments.pagina ?? "");
-    const page = APP_PAGES.find((p) => p.to === to);
-    if (!page) return { output: { ok: false, errore: "pagina inesistente" } };
-    return {
-      output: { ok: true, pagina: page.label, inCostruzione: !page.ready },
-      action: { type: "navigate", to: page.to, label: page.label },
-    };
-  }
-  return { output: { ok: false, errore: "strumento sconosciuto" } };
-}
 
 function toDto(message: ChatMessage) {
   return {
@@ -138,7 +104,7 @@ coachRouter.post("/chat", async (req, res) => {
   const user = currentUser(res);
   const question = parsed.data.message;
 
-  const [settings, profile, history] = await Promise.all([
+  const [settings, profile, history, runsSummary] = await Promise.all([
     db.coachSettings.findUnique({ where: { userId: user.id } }),
     db.profile.findUnique({ where: { userId: user.id } }),
     db.chatMessage.findMany({
@@ -146,6 +112,7 @@ coachRouter.post("/chat", async (req, res) => {
       orderBy: { createdAt: "desc" },
       take: HISTORY_IN_PROMPT,
     }),
+    recentRunsSummary(user.id),
   ]);
   await db.chatMessage.create({ data: { userId: user.id, role: "user", content: question } });
 
@@ -170,6 +137,7 @@ coachRouter.post("/chat", async (req, res) => {
         coachName: settings?.name ?? "Blu",
         userName: user.displayName,
         profile,
+        runsSummary,
       }),
     },
     ...history.reverse().map((m) => ({ role: m.role as "user" | "assistant", content: m.content })),
@@ -183,7 +151,7 @@ coachRouter.post("/chat", async (req, res) => {
     // Al massimo 3 giri: risposta → strumento → risposta finale
     for (let round = 0; round < 3; round++) {
       const calls: OllamaToolCall[] = [];
-      for await (const part of chatStream(messages, [NAVIGATE_TOOL], controller.signal)) {
+      for await (const part of chatStream(messages, TOOLS, controller.signal)) {
         if (part.type === "text") {
           text += part.text;
           send({ type: "token", text: part.text });
@@ -195,7 +163,7 @@ coachRouter.post("/chat", async (req, res) => {
 
       messages.push({ role: "assistant", content: "", tool_calls: calls });
       for (const call of calls) {
-        const result = runTool(call);
+        const result = await runTool(call, user.id);
         if (result.action) {
           action = result.action;
           send({ type: "action", action });

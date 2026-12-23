@@ -22,6 +22,7 @@ model User {
   sessions     Session[]
   coach     CoachSettings?
   chatMessages ChatMessage[]
+  runs         Run[]
 }
 
 // Una riga per ogni dispositivo collegato.
@@ -82,4 +83,37 @@ model ChatMessage {
   createdAt DateTime @default(now())
 
   @@index([userId, createdAt])
+}
+
+// ---------------------------------------------------------------- Corsa
+
+// Una corsa. L'id è un UUID generato dal TELEFONO (regole offline): la corsa esiste
+// subito, anche senza rete, e reinviarla non crea doppioni.
+model Run {
+  id             String    @id
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  startedAt      DateTime
+  type           String // facile | lungo | rigenerante | ripetute | fartlek | soglia | progressivo | gara
+  surface        String // strada | pista | trail | tapis
+  distanceM      Int
+  durationS      Int
+  elevationGainM Int?
+  avgHr          Int?
+  maxHr          Int?
+  cadenceSpm     Int?
+  rpe            Int?
+  temperatureC   Int?
+  weather        String? // sereno | nuvoloso | pioggia | vento | caldo | freddo
+  raceName       String?
+  raceDistanceM  Int?
+  notes          String?
+  source         String    @default("manuale") // manuale | coach | gpx | strava
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime // ora dell'ultima modifica, decisa dal telefono: vince la più recente
+  deletedAt      DateTime? // eliminazione "morbida", così si sincronizza anche la cancellazione
+  syncedAt       DateTime  @default(now()) @updatedAt // ora del SERVER: serve allo scaricamento delle novità
+
+  @@index([userId, startedAt])
+  @@index([userId, syncedAt])
 }

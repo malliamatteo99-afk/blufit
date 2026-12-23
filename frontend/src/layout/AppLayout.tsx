@@ -5,6 +5,7 @@ import { BottomNav } from "./BottomNav.tsx";
 import { SectionTabs } from "./SectionTabs.tsx";
 import styles from "./AppLayout.module.css";
 import { CoachLauncher } from "./CoachLauncher.tsx";
+import { SyncManager } from "../runs/SyncManager.tsx";
 
 export function AppLayout() {
   return (
@@ -17,6 +18,7 @@ export function AppLayout() {
       </main>
       <BottomNav />
       <CoachLauncher />
+      <SyncManager />
     </div>
   );
 }

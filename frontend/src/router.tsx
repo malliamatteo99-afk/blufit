@@ -11,12 +11,17 @@ import { SettingsPage } from "./pages/SettingsPage.tsx";
 import type { ReactNode } from "react";
 import { CoachEditorPage } from "./pages/CoachEditorPage.tsx";
 import { CoachChatPage } from "./pages/CoachChatPage.tsx";
+import { RunDetailPage } from "./pages/runs/RunDetailPage.tsx";
+import { RunFormPage } from "./pages/runs/RunFormPage.tsx";
+import { RunsPage } from "./pages/runs/RunsPage.tsx";
 
 // Tutte le sottovoci diventano pagine segnaposto (tranne "/", che è la Home)
 // Voci di menu che hanno già una pagina vera; le altre restano segnaposto
 const PAGES: Record<string, ReactNode> = {
   "/coach/avatar": <CoachEditorPage />,
   "/coach": <CoachChatPage />,
+  "/corsa": <RunsPage />,
+  "/corsa/nuova": <RunFormPage />,
 };
 
 const sectionRoutes = NAV_SECTIONS.flatMap((section) => section.items ?? [])
@@ -51,6 +56,8 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       ...sectionRoutes,
+      { path: "corsa/:id", element: <RunDetailPage /> },
+      { path: "corsa/:id/modifica", element: <RunFormPage /> },
       { path: "impostazioni", element: <SettingsPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],

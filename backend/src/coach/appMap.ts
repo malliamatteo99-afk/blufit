@@ -9,8 +9,8 @@ export type AppPage = {
 export const APP_PAGES: AppPage[] = [
   { to: "/", label: "Home", description: "riepilogo del giorno con il coach", ready: true },
   { to: "/calendario", label: "Calendario", description: "corse e allenamenti pianificati e svolti", ready: false },
-  { to: "/corsa", label: "Attività di corsa", description: "elenco delle corse", ready: false },
-  { to: "/corsa/nuova", label: "Nuova corsa", description: "registrare una corsa", ready: false },
+  { to: "/corsa", label: "Attività di corsa", description: "elenco delle corse con totali settimana e mese", ready: true },
+  { to: "/corsa/nuova", label: "Nuova corsa", description: "modulo per registrare una corsa", ready: true },
   { to: "/corsa/piani", label: "Piani di allenamento", description: "piani di corsa verso una gara", ready: false },
   { to: "/corsa/statistiche", label: "Statistiche e record", description: "volumi, passo medio, record personali", ready: false },
   { to: "/corsa/scarpe", label: "Scarpe", description: "km per paio e usura", ready: false },
