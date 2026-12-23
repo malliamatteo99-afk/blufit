@@ -113,3 +113,22 @@ services:
 
 volumes:
   pgdata:
+
+  backup:
+    build: ./ops/backup
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+      BACKUP_INTERVAL_SECONDS: 86400
+      BACKUP_KEEP_DAYS: 30
+      TZ: Europe/Rome
+    volumes:
+      - ${BLUFIT_DATA:?usa ./ops/prod.sh}/backups/daily:/backups
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully # backup solo dopo che le tabelle esistono
